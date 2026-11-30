@@ -9,7 +9,7 @@ const MAPS=['leaders','programDetails','supporters','forms','people','websiteCon
 
 export let remotePages={};
 
-export async function loadContent(timeoutMs=6000){
+export async function loadContent(timeoutMs=15000){
   if(!API_URL)return false;
   const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),timeoutMs);
   try{
@@ -22,8 +22,10 @@ export async function loadContent(timeoutMs=6000){
     for(const k of MAPS)if(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k]))Object.assign(content[k],d[k]);
     if(d.pages&&!Array.isArray(d.pages))remotePages=d.pages;
     setPaymentUrl(d.paymentUrl);
+    content.cmsState.contentUnavailable=false;
     return true;
   }catch(e){
+    content.cmsState.contentUnavailable=true;
     console.warn('Could not load content from the backend; using built-in content.',e);
     return false;
   }finally{clearTimeout(timer)}

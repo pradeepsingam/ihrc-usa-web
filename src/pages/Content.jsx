@@ -33,7 +33,7 @@ export const TextPage=({k})=>{const t=texts[k];return <Page title={t.title} sub=
 {t.form&&forms[t.form]&&<div className="mt-8"><RegistrationForm spec={forms[t.form]}/></div>}</Page>};
 
 // A form made in the admin Form Builder, at /forms/<address>.
-export const FormPage=()=>{const{slug}=useParams();const f=forms[slug];if(!f)return <NotFound/>;
+export const FormPage=()=>{const{slug}=useParams();const f=forms[slug];if(!f||f.published===false)return <NotFound/>;
 return <Page title={f.title} sub={editableCopy["page-introduction-please-complete-the-form-below"]}><RegistrationForm spec={f}/></Page>};
 
 export const Programs=()=>{const[sp]=useSearchParams();const[c,setC]=useState(sp.get('cat')||'All');useEffect(()=>setC(sp.get('cat')||'All'),[sp]);const cats=['All',...new Set(programs.map(p=>p.c))];

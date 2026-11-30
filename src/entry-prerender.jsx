@@ -5,7 +5,7 @@ import { loadContent } from './lib/loadContent';
 import { API_URL } from './config';
 
 export async function prepare() {
-  if (API_URL && !await loadContent()) throw new Error('SEO build stopped: configured content API is unavailable. Start the backend or configure VITE_API_URL before rebuilding.');
+  if (API_URL && !await loadContent(30000)) throw new Error('SEO build stopped: configured content API is unavailable. Start the backend or configure VITE_API_URL before rebuilding.');
   // Import after loading the CMS, as in the browser entry point.
   const { default: App } = await import('./App');
   const { getRoutes, getMetadata, headMarkup, aliases, SITE_URL } = await import('./seo/metadata');

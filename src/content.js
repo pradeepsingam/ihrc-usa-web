@@ -28,7 +28,7 @@ export const people={};
 export const programDetails={};
 export const programCatalog=[];
 export const websiteContent={};
-export const cmsState={programs:false};
+export const cmsState={programs:false,contentUnavailable:false};
 // Forms made or edited in the admin Form Builder, keyed by web address (membership, volunteer, research, …)
 export const forms={};
 

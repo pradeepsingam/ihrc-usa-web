@@ -15,6 +15,7 @@ test('reported menu pages, forms and award detail routes render current admin co
   const loader=await server.ssrLoadModule('/src/lib/loadContent.js');
   for(const [slug,page] of Object.entries(snapshot.pages))if(page.is_composite)loader.remotePages[slug]={title:'Edited '+slug,sub:'Updated introduction',composite:true,published:true,showDefaultContent:true,b:[['Edited section','Content from the page editor.']],images:['/images/editor-gallery.jpg']};
   for(const [slug,form] of Object.entries(snapshot.forms))content.forms[slug]={...form,sections:[{title:'Edited form '+slug,blocks:[{t:'text',id:'edited',label:'Edited question '+slug,req:1}]}],successMessage:'Edited success message'};
+  loader.remotePages['Award-Nomination-Form']={title:'Award Nomination Form',b:[],form:'award-nomination',published:true};
   content.awardCategories.push({id:'7',name:'Community Excellence',description:'Full eligibility and nomination details.',image:'/images/full-award.jpg'});
   const {default:App}=await server.ssrLoadModule('/src/App.jsx');
   const metadata=await server.ssrLoadModule('/src/seo/metadata.js');
@@ -30,6 +31,16 @@ test('reported menu pages, forms and award detail routes render current admin co
   for(const slug of Object.keys(snapshot.forms))assert.ok(render('/forms/'+slug).includes('Edited question '+slug),slug+' uses its editable questions');
   for(const [path,slug] of [['/volunteer','volunteer'],['/membership','membership'],['/research','research'],['/awards','award-nomination'],['/contact','contact'],['/accreditation','accreditation'],['/report-concern','complaint'],['/partnership-application','partnership-application']])assert.ok(render(path).includes('Edited question '+slug),path+' embeds the builder form');
   assert.match(render('/partnership-application'),/Edited question formatting-rules/);
+  assert.match(render('/Award-Nomination-Form'),/Edited question award-nomination/);
+  assert.ok(metadata.getRoutes().includes('/Award-Nomination-Form'));
+  for(const slug of Object.keys(snapshot.forms)){
+   const meta=metadata.getMetadata('/forms/'+slug);
+   assert.equal(meta.found,true,'Published form URL is recognised: '+slug);
+   assert.equal(meta.name,content.forms[slug].title);
+   assert.equal(meta.noindex,true,'Forms remain outside the search index');
+   assert.ok(metadata.getRoutes().includes('/forms/'+slug));
+  }
+  assert.equal(metadata.getMetadata('/forms/missing').found,false);
   assert.match(render('/awards'),/href="\/awards\/7"/);
   assert.match(render('/awards/7'),/Full eligibility and nomination details\./);
   assert.match(render('/awards/7'),/Enlarge image: Community Excellence/);
@@ -38,10 +49,17 @@ test('reported menu pages, forms and award detail routes render current admin co
   assert.equal(metadata.getMetadata('/awards/missing').found,false);
   content.forms['award-nomination']={published:false};
   assert.match(render('/awards'),/This form is currently unavailable/);
+  assert.match(render('/forms/award-nomination'),/Page Not Found/);
+  assert.equal(metadata.getMetadata('/forms/award-nomination').found,false);
+  assert.ok(!metadata.getRoutes().includes('/forms/award-nomination'));
   loader.remotePages.awards.showDefaultContent=false;
   assert.doesNotMatch(render('/awards'),/This form is currently unavailable/);
   loader.remotePages.awards.published=false;
   assert.match(render('/awards'),/Page Not Found/);
   assert.equal(metadata.getMetadata('/awards').found,false);
+  content.cmsState.contentUnavailable=true;
+  assert.match(render('/forms/missing'),/Temporarily unavailable/);
+  assert.match(render('/forms/missing'),/Try again/);
+  assert.match(metadata.getMetadata('/forms/missing').title,/Temporarily unavailable/);
  }finally{await server.close();}
 });

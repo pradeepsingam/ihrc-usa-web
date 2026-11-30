@@ -21,10 +21,11 @@ RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 RewriteCond %{HTTP:x-xsrf-token} .
 RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
 RewriteRule ^(?:admin|api|livewire(?:-[a-z0-9]+)?|up)(?:/|$) index.php [L]
+RewriteRule ^forms/[^/]+/?$ index.php [L]
 RewriteRule ^preview(?:/|$) index.html [L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^(?:news|events|projects|forms|programs|awards)/[^/]+/?$ index.html [L]
+RewriteRule ^(?:news|events|projects|programs|awards)/[^/]+/?$ index.html [L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^member-profile/.+$ index.html [L]
