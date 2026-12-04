@@ -1,11 +1,12 @@
 import {remotePages} from '../lib/loadContent';
-import { texts, groups, people, allPeople, programs } from '../data';
+import { texts, groups, groupSlugs, people, allPeople, programs } from '../data';
 import { news, events, projects, publications, branches, awardCategories, forms, cmsState, programDetails } from '../content';
 
 export const SITE_URL = 'https://www.ihrc-usa.org';
 export const SITE_NAME = 'IHRC-USA';
 export const SITE_DESCRIPTION = 'Learn about IHRC-USA’s human rights education, advocacy and humanitarian initiatives. Explore our programs, membership and volunteer opportunities.';
 export const aliases = {
+  '/deputy-secretary-general': '/members', '/standing-committees': '/representatives',
   '/apply': '/membership', '/donate': '/membership', '/donation': '/membership', '/privacy': '/privacy-policy',
   '/ambassador-at-large': '/ambassadors',
   '/chief-human-rights-investigation-officer': '/human-rights-officers',
@@ -53,9 +54,10 @@ export function getMetadata(pathname) {
   let image = '/logo.jpeg';
   let type = 'website';
   if (texts[key]) entry = [texts[key].title, texts[key].sub];
-  if (groups[key]) {
-    entry = [groups[key].title, groups[key].sub];
-    noindex = !people[key]?.some(person => !person.tbd);
+  const groupKey=Object.keys(groups).find(group=>(groupSlugs[group]||group)===key);
+  if (groupKey) {
+    entry = [groups[groupKey].title, groups[groupKey].sub];
+    noindex = !people[groupKey]?.some(person => !person.tbd);
   }
   const emptyLists = { '/news': news, '/events': events, '/projects': projects, '/publications': publications, '/global-network': branches };
   if (emptyLists[path]?.length === 0) noindex = true;
@@ -99,7 +101,7 @@ export function getMetadata(pathname) {
 
 export function getRoutes() {
   return [...new Set([
-    ...Object.keys(pages), ...Object.keys(texts).map(key => '/' + key), ...Object.keys(groups).map(key => '/' + key),
+    ...Object.keys(pages), ...Object.keys(texts).map(key => '/' + key), ...Object.keys(groups).map(key => '/' + (groupSlugs[key]||key)),
     ...Object.entries(forms).filter(([,form])=>form.published!==false).map(([slug])=>'/forms/'+slug),
     ...awardCategories.map(award=>'/awards/'+award.id),
     ...programs.map(program => '/programs/' + program.slug),

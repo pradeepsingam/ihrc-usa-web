@@ -4,7 +4,7 @@ import {Home,Info,Users,Globe2,Newspaper,Heart,BadgeCheck,Mail,Scale,Eye,Handsha
 import {leaders,people as cmsPeople} from './content';
 import {remotePages} from './lib/loadContent';
 const A=[['Who We Are','/who-we-are'],['Chairman’s Message','/chairman-message'],['Vision & Mission','/vision-mission'],['Objectives & Core Values','/objectives'],['What We Do','/what-we-do'],['Roles & Responsibilities','/roles-responsibilities'],['Our Partners','/our-partners'],['Our Recognition','/recognition'],['Countries','/countries']];
-const L=[['Leadership(P5)','/leadership'],['General Assembly','/general-assembly'],['Board of Directors','/board-of-directors'],['President','/president-chairperson'],['Secretary-General','/secretary-general-chief-executive'],['Members','/deputy-secretary-general'],['International Executive Council','/international-executive-council'],['Advisory Council','/advisory-council'],['Representatives','/standing-committees'],['High Commissioner','/high-commissioner'],['Commissioners','/commissioners'],['Directors','/directors'],['Coordinators','/coordinators'],['Human Rights Officers','/human-rights-officers'],['Ambassadors','/ambassadors'],['Community Partners','/community-partners'],['Honorary Members','/honorary-members'],['Volunteers','/volunteers']];
+const L=[['Leadership(P5)','/leadership'],['General Assembly','/general-assembly'],['Board of Directors','/board-of-directors'],['President','/president-chairperson'],['Secretary-General','/secretary-general-chief-executive'],['Members','/members'],['International Executive Council','/international-executive-council'],['Advisory Council','/advisory-council'],['Representatives','/representatives'],['High Commissioner','/high-commissioner'],['Commissioners','/commissioners'],['Directors','/directors'],['Coordinators','/coordinators'],['Human Rights Officers','/human-rights-officers'],['Ambassadors','/ambassadors'],['Community Partners','/community-partners'],['Honorary Members','/honorary-members'],['Volunteers','/volunteers']];
 const P=[['All Programs','/programs'],...[...new Set(programItems.map(p=>p.c).filter(Boolean))].map(category=>[category,'/programs?cat='+encodeURIComponent(category)])];
 export const nav=[
 {l:'Home',to:'/',i:Home},
@@ -12,7 +12,7 @@ export const nav=[
 {l:'Members',i:Users,c:L},
 {l:'Programs',i:Globe2,c:P},
 {l:'News & Events',i:Newspaper,c:[['Events','/events'],['News','/news'],['Projects','/projects'],['Publications','/publications']]},
-{l:'Get Involved',i:Heart,c:[['Volunteer','/volunteer'],['Global Network','/global-network'],['Call for Researchers','/research'],['Membership','/membership'],['Membership Benefits','/membership-benefits'],['Awards & Recognition','/awards'],['CSO Partnership','/partnership-application'],['Accreditation','/accreditation']]},
+{l:'Get Involved',i:Heart,c:[['Volunteer','/volunteer'],['Global Network','/global-network'],['Call for Researchers','/research'],['Membership Application','/membership'],['Membership Benefits','/membership-benefits'],['Awards & Recognition','/awards'],['CSO Partnership','/partnership-application'],['Accreditation','/accreditation']]},
 {l:'Verify Member',to:'/verify',i:BadgeCheck},
 {l:'Contact',i:Mail,c:[['Contact Us','/contact'],['Report a Human Rights Concern','/report-concern']]}];
 export const topNav=[
@@ -22,7 +22,7 @@ export const topNav=[
 {l:'Programs',to:'/programs'},
 {l:'Our Members',c:L},
 {l:'Events & News',c:[['Events','/events'],['News','/news'],['Projects','/projects'],['Publications','/publications']]},
-{l:'Get Involved',c:[['Volunteer','/volunteer'],['Global Network','/global-network'],['Call for Researchers','/research'],['Membership','/membership'],['Membership Benefits','/membership-benefits'],['Awards & Recognition','/awards'],['CSO Partnership','/partnership-application'],['Accreditation','/accreditation']]},
+{l:'Get Involved',c:[['Volunteer','/volunteer'],['Global Network','/global-network'],['Call for Researchers','/research'],['Membership Application','/membership'],['Membership Benefits','/membership-benefits'],['Awards & Recognition','/awards'],['CSO Partnership','/partnership-application'],['Accreditation','/accreditation']]},
 {l:'Contact Us',to:'/contact'}];
 export const legal=[['Privacy Policy','/privacy-policy'],['Terms of Use','/terms'],['Official Disclaimer','/disclaimer'],['Refund Policy','/refund']];
 export const mvo=managed("data.mvo","Vision, mission and objectives cards",'Website content',[
@@ -33,6 +33,8 @@ export {programs} from './data/programs';
 export const ambassadorCats=['Goodwill Ambassador','Peace Ambassador','Youth Ambassador','Women Ambassador','Ambassador – International Communications','Ambassador At Large'];
 const deptCats=['International','Regional','National','Human Rights & Legal Affairs','Peace & Reconciliation','Women & Child Protection','Youth Empowerment','Social Justice & Equality','Education & Research','Environment & Sustainable Development','International Relations & Cooperation','Media & Communications','Finance & Administration','Membership & Volunteer Affairs','Monitoring, Evaluation & Reporting'];
 const commCats=['International','Regional','National','Environment, Digital Affairs and Administration','Human Rights, Recommendations and Legal Affairs','Peace, Community and Humanitarian Affairs','Education, Youth and Public Awareness','International Relations, Research and Institutional Development'];
+// Public URLs can change without changing the groups stored on member records.
+export const groupSlugs={'deputy-secretary-general':'members','standing-committees':'representatives'};
 export const groups={
 leadership:{title:'Leadership(P5)',sub:'The executive team guiding IHRC-USA.',r:['President','Vice President','Secretary','Treasurer','Director – Programs','Director – Communications']},
 'general-assembly':{title:'General Assembly',sub:'Members who represent the branch in its governing assembly.',r:Array(8).fill('Assembly Member')},
@@ -87,6 +89,8 @@ disclaimer:p('Official Disclaimer','Please read this notice before using the web
 
 
 export const pageBgs={'who-we-are':'/images/bg/who-we-are.jpg','chairman-message':'/images/bg/chairman-message.jpg','objectives':'/images/bg/objectives.jpg','vision-mission':'/images/bg/vision-mission.jpg','human-rights':'/images/bg/human-rights.jpg','leadership':'/images/bg/leadership.jpg','membership':'/images/bg/membership.jpg','general-assembly':'/images/bg/general-assembly.jpg','commissioners':'/images/bg/commissioners.jpg','ambassadors':'/images/bg/ambassadors.jpg','volunteers':'/images/bg/volunteers.jpg','apply':'/images/bg/membership.jpg','programs':'/images/bg/programs.jpg','membership-benefits':'/images/bg/membership-benefits.jpg','volunteer':'/images/bg/volunteer.jpg','global-network':'/images/bg/global-network.jpg','events':'/images/bg/events.jpg','news':'/images/bg/news.jpg','projects':'/images/bg/news.jpg','publications':'/images/bg/publications.jpg','awards':'/images/bg/awards.jpg','partnerships':'/images/bg/partnerships.jpg','verify':'/images/bg/verify.jpg','contact':'/images/bg/contact.jpg','report-concern':'/images/bg/report-concern.jpg','partnership-application':'/images/bg/partnership-application.jpg','what-we-do':'/images/bg/programs.jpg','our-partners':'/images/bg/partnerships.jpg','community-partners':'/images/bg/partnerships.jpg','recognition':'/images/bg/awards.jpg','accreditation':'/images/bg/awards.jpg','honorary-members':'/images/bg/awards.jpg','roles-responsibilities':'/images/bg/leadership.jpg','countries':'/images/bg/global-network.jpg','constitution':'/images/bg/objectives.jpg','board-of-directors':'/images/bg/leadership.jpg','president-chairperson':'/images/bg/leadership.jpg','secretary-general-chief-executive':'/images/bg/leadership.jpg','deputy-secretary-general':'/images/bg/leadership.jpg','international-executive-council':'/images/bg/general-assembly.jpg','advisory-council':'/images/bg/general-assembly.jpg','standing-committees':'/images/bg/general-assembly.jpg','directors':'/images/bg/commissioners.jpg','high-commissioner':'/images/bg/commissioners.jpg','coordinators':'/images/bg/volunteers.jpg','human-rights-officers':'/images/bg/human-rights.jpg','privacy-policy':'/images/bg/who-we-are.jpg','terms':'/images/bg/who-we-are.jpg','disclaimer':'/images/bg/who-we-are.jpg','refund':'/images/bg/who-we-are.jpg','privacy':'/images/bg/who-we-are.jpg','research':'/images/bg/research.jpg'};
+
+for(const [group,slug] of Object.entries(groupSlugs))pageBgs[slug]=pageBgs[group];
 
 // Pages from the admin Page Builder: edited text replaces the built-in text above,
 // new pages get their own address, unpublished pages are removed, and pages can be added to a menu.

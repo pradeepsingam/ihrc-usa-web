@@ -6,6 +6,8 @@ php_value upload_max_filesize 100M
 php_value post_max_size 120M
 php_value max_execution_time 120
 RewriteEngine On
+RewriteRule ^deputy-secretary-general/?$ /members/ [R=301,L,NC]
+RewriteRule ^standing-committees/?$ /representatives/ [R=301,L,NC]
 RewriteRule ^our-supporters(?:/|$) - [R=404,L,NC]
 RewriteRule ^(?:donate|donation)/?$ /membership/ [R=301,L,NC]
 RewriteCond %{HTTPS} !=on

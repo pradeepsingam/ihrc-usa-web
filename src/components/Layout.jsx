@@ -240,7 +240,7 @@ const Drawer = ({ open, close }) => (
 );
 
 const quick = [['About Us', '/who-we-are'], ['Human Rights', '/human-rights'], ['Programs', '/programs'], ['Leadership(P5)', '/leadership'], ['Global Network', '/global-network'], ['Events', '/events'], ['News', '/news'], ['Publications', '/publications']];
-const involved = [['Volunteer', '/volunteer'], ['Membership', '/membership'], ['Awards & Recognition', '/awards'], ['CSO Partnership', '/partnership-application'], ['Accreditation', '/accreditation'], ['Report a Human Rights Concern', '/report-concern'], ['Contact Us', '/contact']];
+const involved = [['Volunteer', '/volunteer'], ['Membership Application', '/membership'], ['Awards & Recognition', '/awards'], ['CSO Partnership', '/partnership-application'], ['Accreditation', '/accreditation'], ['Report a Human Rights Concern', '/report-concern'], ['Contact Us', '/contact']];
 
 const Footer = () => (
   <footer className="mt-8 bg-navy text-blue-100">
